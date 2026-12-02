@@ -46,12 +46,14 @@
         </div>
 
         <div class="gallery-toolbar reveal">
-          <button class="btn btn-ghost" id="addPhotoBtn">📷 添加照片</button>
+          <button class="btn btn-ghost" id="addPhotoBtn" aria-describedby="photoStorage">📷 添加本机照片</button>
           <input type="file" id="photoInput" accept="image/*" hidden>
         </div>
 
+        <p id="photoStorage">本机照片仅在当前浏览器显示。要让访客也看到，请先在 <a href="https://github.com/Kwehzo/kwehzo.github.io/tree/main/our-story/assets/img">GitHub 图片文件夹</a>上传，再到 <a href="https://github.com/Kwehzo/kwehzo.github.io/blob/main/our-story/assets/js/config.js">相册配置</a>添加照片路径。</p>
+
         <div class="filter-bar reveal" id="filterBar"></div>
-        <div class="masonry" id="galleryGrid"></div>
+        <div class="masonry" id="galleryGrid" data-storage="local"></div>
       </div>
     </section>
   
@@ -78,7 +80,7 @@
   <script>
     document.getElementById("footYear").textContent = new Date().getFullYear();
   </script>
-  <script src="assets/js/gallery.js"></script>
+  <script src="assets/js/gallery.js?v=local-photo-1"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/shell.js"></script>
 </body>

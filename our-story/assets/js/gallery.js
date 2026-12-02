@@ -22,7 +22,8 @@
      压缩后仍有几百 KB，在免费主机 7–13KB/s 的链路上要几十秒到几分钟 —— 用默认值
      会把正常上传掐断（比"挂住"更糟）。这里给 4 分钟，目的只是"别永远挂住"。 */
   const PHOTO_TIMEOUT_MS = 240000;
-  const S = window.loveServer;
+  const localOnly = grid.dataset.storage === "local";
+  const S = localOnly ? null : window.loveServer;
 
   function readLSP(key, fallback) {
     /* 解析结果必须是数组：被手工改坏成 "{}" 之类时，下面的 .map 会当场抛
@@ -191,6 +192,7 @@
   const addBtn = document.getElementById("addPhotoBtn");
   const photoInput = document.getElementById("photoInput");
   if (addBtn && photoInput) {
+    const addLabel = addBtn.textContent.trim();
     addBtn.addEventListener("click", () => photoInput.click());
 
     /* 上传在途标记（第七轮 S7-03）：照片上传的超时预算是 4 分钟，慢网下选完图后界面
@@ -202,7 +204,7 @@
     function setUploading(on) {
       uploading = on;
       addBtn.disabled = on;
-      addBtn.textContent = on ? "⏳ 上传中…" : "📷 添加照片";
+      addBtn.textContent = on ? (localOnly ? "保存中…" : "⏳ 上传中…") : addLabel;
     }
 
     photoInput.addEventListener("change", () => {
@@ -234,7 +236,10 @@
           if (window.toast) window.toast(why || "已存到本机（服务器暂不可用）");
         };
 
-        if (!S) { pushLocal(); return; }
+        if (!S) {
+          pushLocal(localOnly ? "已保存，仅当前浏览器可见。" : undefined);
+          return;
+        }
         /* 第二个参数 = 超时毫秒数。照片（base64 最大 3MB）在 7–13KB/s 的链路上要
            几十秒到几分钟，用默认的 45 秒会把**正常但慢**的上传掐断，所以给 4 分钟：
            这里要的只是"别永远挂住"，不是限制传输时间。 */
