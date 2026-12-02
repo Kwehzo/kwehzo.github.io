@@ -155,7 +155,7 @@ const DEFAULT_CONFIG = {
   },
 
   /* ---------- 重要日期 ---------- */
-  startDate: "2023-05-20",   // 在一起的日期（格式：年-月-日）
+  startDate: "2026-09-08",   // 在一起的日期（格式：年-月-日）
   password: "",        // 解锁页密码（想取消密码就留空 ""，会直接进入）
 
   /* ---------- 主页标语 ---------- */
@@ -194,7 +194,7 @@ const DEFAULT_CONFIG = {
                    闰月生日写 "闰4-15"（自动找下一个有该闰月的年份）
                    网站会自动换算成今年/明年对应的真实公历日期来倒计时     */
   anniversaries: [
-    { icon: "💘", title: "恋爱纪念日", date: "05-20",  type: "repeat" },
+    { icon: "💘", title: "恋爱纪念日", date: "09-08",  type: "repeat" },
     { icon: "🎂", title: "待定A的生日", date: "10-24",  type: "repeat" },
     { icon: "🍰", title: "待定B的生日", date: "3-8",   type: "repeat", lunar: true },
     { icon: "❤️", title: "相恋100天",  date: "2023-08-28", type: "once", auto: "days100" },
