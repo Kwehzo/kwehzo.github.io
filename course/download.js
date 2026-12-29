@@ -5,13 +5,14 @@ const statusLine = document.querySelector('#status');
 let current = null;
 let ready = false;
 const release = {
-  bytes: 42611884,
+  bytes: 39640953,
   count: 13,
-  hash: '73259154159e8076a31c36fcead9df7366668817d7a35b805fb5b4d203ad9734'
+  sizes: [3500000, 3500000, 532437, 3500000, 3500000, 3500000, 3500000, 3500000, 3500000, 3500000, 3500000, 3500000, 608516],
+  hash: '729f53afe7d1043c8bba03bdf8a578eeca31482f8a9ec1d5bdc526c223310d60'
 };
 async function part(i,signal) {
-  const url = 'files/win64-' + String(i).padStart(2,'0') + '.bin?v=evan1';
-  const expected = Math.min(3500000, release.bytes - i*3500000);
+  const url = 'files/win64-' + String(i).padStart(2,'0') + '.bin?v=v1.0.0';
+  const expected = release.sizes[i];
   for (let attempt=0;attempt<3;attempt++) {
     try {
       const res = await fetch(url,{signal,cache:attempt?'reload':'default'});
@@ -43,7 +44,7 @@ action.addEventListener('click',async event=>{
         const i=next++;
         const data=await part(i,signal);
         if (signal.aborted) return;
-        bytes.set(data,i*3500000);
+        bytes.set(data,release.sizes.slice(0,i).reduce((a,b)=>a+b,0));
         done+=data.length;
         caption.textContent='正在下载 '+ Math.floor(100*done/bytes.length)+'%';
       }
@@ -54,7 +55,7 @@ action.addEventListener('click',async event=>{
     const hash=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
     if(hash!==release.hash) throw Error('文件校验失败');
     action.href=URL.createObjectURL(new Blob([bytes],{type:'application/zip'}));
-    action.download='EvanChan-Course-Win64.zip';
+    action.download='JNU-Course-Win64-v1.0.0.zip';
     ready=true;
     caption.textContent='再次保存便携版';
     statusLine.textContent='文件校验通过。如果浏览器没有开始保存，请再点一次。';
